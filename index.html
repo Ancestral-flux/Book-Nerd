@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday Sophia 💕</title>
+  <!-- Fonts & styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:wght@300;400;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: linear-gradient(145deg, #ffdde5 0%, #fff9fb 40%, #ffcfe0 100%);
+      font-family: 'Nunito', sans-serif;
+      color: #5e2a4a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* floating sparkles background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><circle cx="10%" cy="20%" r="2" fill="%23ff9eb5" opacity="0.5"><animate attributeName="cy" values="20%;22%;20%" dur="8s" repeatCount="indefinite"/></circle><circle cx="85%" cy="70%" r="3" fill="%23ff6b9d" opacity="0.4"><animate attributeName="cy" values="70%;68%;70%" dur="11s" repeatCount="indefinite"/></circle><circle cx="45%" cy="10%" r="2.5" fill="%23ffffff" opacity="0.7"><animate attributeName="cy" values="10%;13%;10%" dur="7s" repeatCount="indefinite"/></circle><circle cx="70%" cy="40%" r="2" fill="%23ffb6c1" opacity="0.6"><animate attributeName="cy" values="40%;43%;40%" dur="9s" repeatCount="indefinite"/></circle><circle cx="30%" cy="80%" r="2" fill="%23ffcfe0" opacity="0.5"><animate attributeName="cy" values="80%;77%;80%" dur="10s" repeatCount="indefinite"/></circle></svg>') repeat;
+      animation: driftSparkle 50s linear infinite;
+      z-index: -1;
+    }
+    @keyframes driftSparkle {
+      0% { background-position: 0 0; }
+      100% { background-position: 200px 200px; }
+    }
+    /* main container */
+    .container {
+      max-width: min(1200px, 95%);
+      margin: 0 auto;
+      padding: 0 12px 90px 12px;
+    }
+    .main-content {
+      display: none;
+    }
+    /* envelope first screen */
+    .envelope-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .envelope-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 10vw, 3.5rem);
+      color: #ff6b9d;
+      text-shadow: 0 4px 10px rgba(255,105,180,0.2);
+      margin-bottom: 1.5rem;
+    }
+    .envelope-img {
+      width: min(280px, 70vw);
+      cursor: pointer;
+      filter: drop-shadow(0 15px 25px rgba(255, 105, 180, 0.3));
+      transition: transform 0.3s ease;
+      animation: float 4s ease-in-out infinite;
+    }
+    .envelope-img:active { transform: scale(0.97); }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .open-letter-preview {
+      max-width: 400px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(5px);
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      margin-top: 2rem;
+      font-family: 'Shadows Into Light', cursive;
+      font-size: 1.5rem;
+      color: #b84a6e;
+      box-shadow: 0 5px 15px rgba(255,140,170,0.2);
+      opacity: 0;
+      transition: opacity 0.8s;
+      border: 1px solid white;
+    }
+    section {
+      background: rgba(255, 245, 250, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 45px;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(255, 150, 180, 0.2);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 7vw, 3rem);
+      color: #ff6b9d;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .message-box {
+      font-family: 'Nunito', sans-serif;
+      line-height: 1.7;
+      white-space: pre-line;
+      background: rgba(255,255,255,0.5);
+      padding: 1.8rem;
+      border-radius: 35px;
+      border: 1px dashed #ffb6c1;
+    }
+    .signature {
+      font-family: 'Shadows Into Light', cursive;
+      font-size: 1.8rem;
+      text-align: right;
+      margin-top: 2rem;
+    }
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .quality-item {
+      background: #ffeef4;
+      padding: 1.2rem 0.8rem;
+      border-radius: 30px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 6px 0 #ffb6c1;
+      border: 1px solid white;
+    }
+    .big-quote {
+      font-size: 1.6rem;
+      font-family: 'Dancing Script', cursive;
+      background: #ffdde5;
+      padding: 1rem;
+      border-radius: 40px;
+      text-align: center;
+      margin: 1.5rem 0 0;
+    }
+    /* slideshow */
+    .slideshow-container {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto;
+      touch-action: pan-y pinch-zoom;
+    }
+    .slide-wrapper {
+      width: 100%;
+      aspect-ratio: 1/1.1;
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px rgba(255, 80, 140, 0.2);
+      background: #ffe4eb;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      background: white;
+      padding: 12px 12px 35px 12px;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px white;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .slide-img {
+      width: 100%;
+      height: 80%;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #ffc0cb;
+    }
+    .caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      color: #a63b5e;
+      margin-top: 8px;
+      background: rgba(255,255,240,0.7);
+      padding: 4px 20px;
+      border-radius: 40px;
+    }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #ffb6c1;
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(255,80,130,0.4);
+      transition: 0.2s;
+      user-select: none;
+      z-index: 10;
+    }
+    .arrow:active { transform: translateY(-50%) scale(0.9); background: #ff8da1; }
+    .prev { left: -15px; }
+    .next { right: -15px; }
+    .dot-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 15px 0;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffb0c3;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: #ff4d7a;
+      transform: scale(1.3);
+      box-shadow: 0 0 10px #ff88aa;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+    @media (min-width: 769px) {
+      .cards-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .float-card {
+      background: white;
+      padding: 1.5rem 0.5rem;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 10px 0 #ffb6c1;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: 2px solid white;
+      animation: cardFloat 5s infinite ease-in-out;
+    }
+    @keyframes cardFloat { 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .bounce-cake {
+      font-size: 5rem;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      text-align: center;
+    }
+    @keyframes bounce { 0%,100%{transform: translateY(0);} 50%{transform: translateY(-20px);} }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 220, 235, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      border-top: 2px solid white;
+      z-index: 1000;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #9e3c62;
+      font-weight: 600;
+      min-width: 44px;
+      padding: 6px 0;
+      border-radius: 30px;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .nav-item span { font-size: 1.4rem; }
+    .nav-item.active { background: #ffb6c1; color: white; }
+    @media (min-width: 769px) {
+      .bottom-nav { display: none; }
+      .desktop-menu {
+        display: block;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #ffe2ed;
+        padding: 12px 18px;
+        border-radius: 60px;
+        box-shadow: 0 8px 0 #ffb6c1;
+        z-index: 1000;
+        border: 2px solid white;
+      }
+      .desktop-menu select {
+        background: #ffb6c1;
+        border: none;
+        font-family: 'Nunito', sans-serif;
+        font-size: 1.2rem;
+        padding: 8px 20px;
+        border-radius: 40px;
+        color: white;
+        font-weight: bold;
+      }
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #ff8db3;
+      width: 0%;
+      z-index: 2000;
+      transition: width 0.1s;
+    }
+    .mute-btn {
+      position: fixed;
+      bottom: 70px; right: 15px;
+      background: #ffc0d5;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      z-index: 1500;
+      box-shadow: 0 4px 8px #ff86aa;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+    .floating-elements {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .floating-elements span {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: floatRand 8s infinite;
+    }
+    @keyframes floatRand {
+      0% { transform: translate(0,0) rotate(0); }
+      50% { transform: translate(20px, -20px) rotate(10deg); }
+      100% { transform: translate(0,0) rotate(0); }
+    }
+    /* Simple loader - DISAPPEARS FAST */
+    .loader {
+      position: fixed; 
+      inset: 0; 
+      background: #ffd5e3; 
+      z-index: 3000;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-size: 2rem; 
+      font-family: 'Dancing Script', cursive;
+      transition: opacity 0.3s;
+    }
+    .spinner {
+      border: 6px solid #ffe2f0; 
+      border-top: 6px solid #ff6b9d;
+      border-radius: 50%; 
+      width: 70px; 
+      height: 70px; 
+      animation: spin 1s linear infinite;
+      margin-right: 15px;
+    }
+    @keyframes spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="floating-elements" id="floatingDecor"></div>
+
+<!-- Loader - disappears in 300ms -->
+<div class="loader" id="loader">
+  <div class="spinner"></div>
+  <span>opening love letter...</span>
+</div>
+
+
+<!-- ENVELOPE SCREEN -->
+<div id="envelopeScreen" class="envelope-screen">
+  <h1 class="envelope-title">Happy Birthday sophia! 💕</h1>
+  <!-- ENVELOPE - using tiny placeholder first, then your image -->
+  <img src="images/photo1.jpg" 
+       alt="pink envelope" 
+       class="envelope-img" 
+       id="envelopeImg" 
+       loading="eager">
+  <div class="open-letter-preview" id="previewMsg">A special birthday letter just for you...</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container main-content" id="mainContent">
+  <section id="message">
+    <h2>Happy Birthday sophia 🎂</h2>
+    <div class="message-box">
+      <p>Happy Birthday to my love 🎉</p>
+      <p>Today, I just want to take a moment to celebrate you not only because it's your birthday, but because meeting you has truly been something I'm deeply grateful for. Some people come into our lives and simply exist, but you came into mine and made it brighter, warmer, and better in ways I didn't expect.</p>
+      <p>Honestly, I sometimes wish I had met you much earlier, because it would have meant more time to create beautiful memories together, share more moments, and experience more of life's little joys side by side. Still, I'm thankful for the time we do have, and every memory with you already means a lot to me.</p>
+      <p>You are genuinely one of the most amazing people I've had the privilege to know. Your kindness, your energy, your creativity, and the way you carry yourself make you stand out so effortlessly. You deserve every beautiful thing life has to offer – happiness that stays, opportunities that grow, and dreams that come true beyond what you've imagined.</p>
+      <p>As you grow older and step into new chapters of your life, I also hope you continue to overcome your shyness more and more, because the world truly deserves to see the confident, talented, and wonderful person that you are. There's so much greatness in you, and I hope you always feel brave enough to show it without holding back.</p>
+      <p>I'm especially proud of your journey in content creation. The passion and effort you put into what you do are inspiring, and I truly believe this is only the beginning for you. I hope this year brings you bigger platforms, greater recognition, endless creativity, and the confidence to keep shining exactly as you are. May you become not just a great content creator, but one of the very best – someone who inspires people everywhere just by being authentically you.</p>
+      <p>On your special day, I wish you success, peace of mind, genuine laughter, and moments that remind you how loved and appreciated you are. May life continue to open doors for you, reward your hard work, and surround you with everything good and meaningful.</p>
+      <p>Thank you for being you. I'm really grateful our paths crossed, and I hope this new year of your life becomes your happiest and most successful one yet.</p>
+      <p class="signature">🌟 Happy Birthday once again sophia, you truly deserve the world and more. 🌟</p>
+    </div>
+  </section>
+
+  <section id="qualities">
+    <h2>Beautiful Qualities ✨</h2>
+    <div class="qualities-grid">
+      <div class="quality-item">💖 Kindness that touches everyone</div>
+      <div class="quality-item">✨ Energy that brightens every room</div>
+      <div class="quality-item">🌸 Creativity that inspires</div>
+      <div class="quality-item">🦋 Authenticity that stands out</div>
+      <div class="quality-item">📱 Passion for content creation</div>
+      <div class="quality-item">💪 Strength overcoming shyness</div>
+      <div class="quality-item">🎭 Talent waiting to shine</div>
+    </div>
+    <div class="big-quote">💗 "You deserve every beautiful thing life has to offer" 💗</div>
+  </section>
+
+  <!-- SLIDESHOW - using TINY placeholder images first -->
+  <section id="memories">
+    <h2>Sweet Memories With sophia 💕</h2>
+    <div class="slideshow-container" id="slideshow">
+      <div class="slide-wrapper" id="slideWrapper">
+        <!-- Slides will be inserted by JavaScript -->
+      </div>
+      <div class="arrow prev" id="prevSlide">‹</div>
+      <div class="arrow next" id="nextSlide">›</div>
+      <div class="dot-container" id="dots"></div>
+    </div>
+  </section>
+
+  <section id="celebrate">
+    <h2>Celebrate you 💝</h2>
+    <div class="cards-grid">
+      <div class="float-card"><span>💝</span><br>Your Heart <br><small>kindness & authenticity</small></div>
+      <div class="float-card"><span>✨</span><br>Your Light <br><small>making life brighter</small></div>
+      <div class="float-card"><span>🌟</span><br>Your Dreams <br><small>content creator journey</small></div>
+      <div class="float-card"><span>🌱</span><br>Your Growth <br><small>overcoming & shining</small></div>
+    </div>
+  </section>
+
+  <section id="closing">
+    <div class="bounce-cake" id="cakeTrigger">🎂</div>
+    <h2 style="text-align:center">You truly deserve the world and more</h2>
+    <div style="font-size:2.5rem; text-align:center; font-family:'Dancing Script';">Happy Birthday sophia 🩷</div>
+    <p style="text-align:center; font-size:1.5rem;">May your day be as magical as you are ✨🌟</p>
+  </section>
+</div>
+
+<!-- Navigation -->
+<div class="bottom-nav" id="bottomNav">
+  <a class="nav-item" data-section="message"><span>💌</span>Message</a>
+  <a class="nav-item" data-section="qualities"><span>✨</span>Qualities</a>
+  <a class="nav-item" data-section="memories"><span>📸</span>Memories</a>
+  <a class="nav-item" data-section="celebrate"><span>🎉</span>Celebrate</a>
+  <a class="nav-item" data-section="closing"><span>🩷</span>Closing</a>
+</div>
+
+<div class="desktop-menu">
+  <select id="desktopNavSelect">
+    <option value="message">💌 Message</option>
+    <option value="qualities">✨ Qualities</option>
+    <option value="memories">📸 Memories</option>
+    <option value="celebrate">🎉 Celebrate</option>
+    <option value="closing">🩷 Closing</option>
+  </select>
+</div>
+
+<script>
+  (function() {
+    // ===== LOADER DISAPPEARS IN 300ms =====
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+      loader.style.opacity = '0';
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 300);
+    }, 300);
+
+    // ===== TINY PLACEHOLDER IMAGES (load instantly) =====
+    // These are super small Unsplash thumbnails - 50KB each max
+    const placeholderImages = [
+      'images/photo1.jpg',
+      'images/photo2.jpg',
+      'images/photo3.jpg',
+      'images/photo4.jpg',
+      'images/photo5.mp4',
+      'images/photo6.jpg',
+      'images/photo7.jpg',
+      'images/photo8.jpg'
+    ];
+    
+    const captions = [
+      'Beautiful soul ✨',
+      'Your smile brightens days 🌟',
+      'Creative heart 🎨',
+      'Content creator dreams 📱',
+      'Shy strength 💪',
+      'Kindness shines 💝',
+      'Talented you 🎭',
+      'Future superstar 🌠'
+    ];
+
+    // Confetti function
+    function createConfetti(amount=20) {
+      for(let i=0;i<amount;i++) {
+        let conf = document.createElement('div');
+        conf.style.position = 'fixed'; 
+        conf.style.zIndex = '9999';
+        conf.style.left = Math.random()*100 + '%'; 
+        conf.style.top = '0';
+        conf.style.fontSize = (20+Math.random()*30)+'px';
+        conf.style.pointerEvents = 'none';
+        conf.innerHTML = ['✨','💖','🌸','🎀','🍓','🩷','🌟','🎉'][Math.floor(Math.random()*6)];
+        document.body.appendChild(conf);
+        let anim = conf.animate([
+          { transform: 'translateY(0) rotate(0)', opacity: 1 },
+          { transform: `translateY(${window.innerHeight+100}px) rotate(${Math.random()*360}deg)`, opacity: 0 }
+        ], { duration: 1500+Math.random()*1000, easing: 'ease-out' });
+        anim.onfinish = () => conf.remove();
+      }
+    }
+
+    // Envelope opening
+    let opened = false;
+    const envScreen = document.getElementById('envelopeScreen');
+    const mainCont = document.getElementById('mainContent');
+    const envImg = document.getElementById('envelopeImg');
+    const preview = document.getElementById('previewMsg');
+    
+    envImg.addEventListener('click', () => {
+      if(opened) return;
+      opened = true;
+      envImg.style.transform = 'scale(1.1) rotate(2deg)';
+      setTimeout(()=>{ envImg.style.transform = 'scale(0.9)'; },150);
+      setTimeout(()=>{ envImg.style.opacity = '0.5'; preview.style.opacity = '1'; },300);
+      setTimeout(()=>{
+        envScreen.style.display = 'none';
+        mainCont.style.display = 'block';
+        window.scrollTo(0,0);
+        createConfetti(30);
+        startSlideshow();
+      }, 1500);
+    });
+
+    // Slideshow
+    let currentSlide = 0;
+    let slideInterval;
+    const wrapper = document.getElementById('slideWrapper');
+    const dotsDiv = document.getElementById('dots');
+    
+    function renderSlides() {
+      let html = '';
+      for(let i = 0; i < 8; i++) {
+        html += `<div class="slide ${i === 0 ? 'active' : ''}" data-index="${i}">
+          <img class="slide-img" src="${placeholderImages[i]}" 
+               loading="${i < 2 ? 'eager' : 'lazy'}" 
+               alt="memory ${i+1}">
+          <div class="caption">${captions[i]}</div>
+        </div>`;
+      }
+      wrapper.innerHTML = html;
+      
+      let dotsHtml = '';
+      for(let i = 0; i < 8; i++) dotsHtml += `<span class="dot ${i === 0 ? 'active' : ''}" data-slide="${i}"></span>`;
+      dotsDiv.innerHTML = dotsHtml;
+      attachSlideEvents();
+    }
+    
+    function attachSlideEvents() {
+      document.querySelectorAll('.dot').forEach(d => {
+        d.addEventListener('click', (e) => {
+          let idx = e.target.getAttribute('data-slide');
+          if(idx !== null) goToSlide(parseInt(idx));
+          createConfetti(10);
+        });
+      });
+    }
+    
+    function goToSlide(n) {
+      const slides = document.querySelectorAll('.slide');
+      if(!slides.length) return;
+      slides.forEach(s => s.classList.remove('active'));
+      slides[n]?.classList.add('active');
+      document.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i === n);
+      });
+      currentSlide = n;
+    }
+    
+    function nextSlide() { goToSlide((currentSlide + 1) % 8); createConfetti(5); }
+    function prevSlide() { goToSlide((currentSlide - 1 + 8) % 8); createConfetti(5); }
+    
+    function startSlideshow() {
+      if(slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => { nextSlide(); }, 3000);
+    }
+    
+    document.getElementById('nextSlide').addEventListener('click', nextSlide);
+    document.getElementById('prevSlide').addEventListener('click', prevSlide);
+    renderSlides();
+
+    // Touch swipe
+    let touchStartX = 0;
+    document.querySelector('.slideshow-container')?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    document.querySelector('.slideshow-container')?.addEventListener('touchend', (e) => {
+      if(!touchStartX) return;
+      let diff = e.changedTouches[0].screenX - touchStartX;
+      if(Math.abs(diff) > 40) { diff > 0 ? prevSlide() : nextSlide(); }
+      touchStartX = 0;
+    });
+
+    // Sparkle on click
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if(target.closest('.nav-item') || target.closest('.dot') || target.closest('.arrow') || target.closest('.bounce-cake') || target.closest('.float-card')) {
+        createConfetti(15);
+      }
+    });
+    document.getElementById('cakeTrigger').addEventListener('click', ()=>createConfetti(30));
+
+    // Navigation
+    const sections = ['message','qualities','memories','celebrate','closing'];
+    function setActive(navId) {
+      document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+      document.querySelector(`.nav-item[data-section="${navId}"]`)?.classList.add('active');
+      document.getElementById(navId)?.scrollIntoView({behavior:'smooth'});
+    }
+    
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        let sec = item.getAttribute('data-section');
+        setActive(sec);
+      });
+    });
+    
+    const desktopSelect = document.getElementById('desktopNavSelect');
+    desktopSelect?.addEventListener('change', (e) => setActive(e.target.value));
+
+    // Scroll progress
+    window.addEventListener('scroll', ()=>{
+      let scrollY = window.scrollY;
+      let docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      let progress = (scrollY / docHeight)*100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    // Audio
+    const audio = document.getElementById('bgSong');
+    audio.volume = 0.3;
+    const mute = document.getElementById('muteToggle');
+    let isMuted = false;
+    
+    mute.addEventListener('click', ()=>{
+      isMuted = !isMuted;
+      audio.muted = isMuted;
+      mute.innerHTML = isMuted ? '🔇' : '🔊';
+      createConfetti(10);
+    });
+    
+    // Try to play but don't wait for it
+    audio.play().catch(() => {
+      mute.innerHTML = '🔇';
+      console.log('Audio autoplay blocked');
+    });
+
+    // Floating decor
+    const decor = document.getElementById('floatingDecor');
+    for(let i=0;i<8;i++) {
+      let sp = document.createElement('span');
+      sp.innerHTML = ['💖','🌟','🎀','🍓','🩷','✨','🌸'][Math.floor(Math.random()*7)];
+      sp.style.left = Math.random()*100 + '%';
+      sp.style.top = Math.random()*100 + '%';
+      sp.style.animationDelay = Math.random()*5 + 's';
+      decor.appendChild(sp);
+    }
+  })();
+</script>
+</body>
+</html>
